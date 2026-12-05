@@ -108,22 +108,38 @@ p{margin:0}
 @media(min-width:1000px){ .nav__tour{display:none} .nav__burger{display:none} .navmenu{display:none !important} }
 
 /* ---------- hero ---------- */
-.hero{padding:clamp(60px,7vw,110px) 0 clamp(64px,7vw,110px); text-align:left; background:#FFFFFF}
+.hero{position:relative; overflow:hidden; padding:clamp(60px,7vw,110px) 0 clamp(64px,7vw,110px); text-align:left;
+  background:radial-gradient(900px 540px at 88% -12%, rgba(43,77,224,.09), transparent 62%),
+  radial-gradient(760px 480px at 0% 110%, rgba(30,107,82,.08), transparent 60%),
+  linear-gradient(180deg,#F6F2E8 0%,#FCFAF5 100%)}
+.hero::before{content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(24,29,39,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(24,29,39,.055) 1px,transparent 1px);
+  background-size:74px 74px;
+  -webkit-mask-image:radial-gradient(128% 104% at 50% 0%,#000 0%,transparent 76%);
+  mask-image:radial-gradient(128% 104% at 50% 0%,#000 0%,transparent 76%)}
+.hero::after{content:""; position:absolute; right:-17%; top:50%; transform:translateY(-50%);
+  width:min(700px,54vw); height:min(700px,54vw); pointer-events:none; z-index:0; opacity:.06;
+  background:url("data:image/svg+xml,<svg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'><path d='M15 85 48 21' stroke='%231E6B52' stroke-width='13' stroke-linecap='round'/><path d='M85 85 52 21' stroke='%2316243A' stroke-width='13' stroke-linecap='round'/><path d='M52 21 69 11' stroke='%2316243A' stroke-width='13' stroke-linecap='round'/><path d='M83 4 74 22 62 2Z' fill='%2316243A'/><path d='M31 55Q50 42 69 55' stroke='%231E6B52' stroke-width='6' stroke-linecap='round'/><circle cx='50' cy='56' r='8.2' fill='%2316243A'/></svg>") center/contain no-repeat}
+.hero .wrap{position:relative; z-index:1}
+@media(max-width:860px){ .hero::after{right:-30%; width:min(520px,78vw); height:min(520px,78vw); opacity:.04} .hero::before{background-size:56px 56px} }
 .hero .wrap{max-width:1280px}
-.hero__g{display:grid; grid-template-columns:minmax(0,max-content) minmax(0,max-content); justify-content:center; gap:clamp(28px,11.2vw,162px); align-items:start}
-.hero__lead{margin:0 0 clamp(16px,1.6vw,22px); font-size:clamp(1.0625rem,1.5vw,1.3125rem); font-weight:500; letter-spacing:-.02em; line-height:1.5; color:var(--blue-d)}
-.hero h1{font-size:clamp(1.8125rem,4.86vw,4.3125rem); font-weight:700; letter-spacing:-.015em; line-height:1.32; margin:0; max-width:none}
-.hero h1 .j{color:var(--jade); font-size:clamp(3.25rem,8.76vw,7.75rem)}
-.hero__cta{margin-top:49px; display:flex; gap:10px; justify-content:flex-start; flex-wrap:wrap}
-.hero__cta .btn{height:clamp(44px,4.1vw,59px); font-size:clamp(.9375rem,1.4vw,1.25rem); padding:0 clamp(20px,1.9vw,27px); border-radius:12px}
-.hero__sub{margin:0 0 18px; max-width:none; font-size:1.9375rem; font-weight:700; line-height:1.45; color:var(--ink2)}
+.hero__g{display:grid; grid-template-columns:minmax(0,max-content) minmax(0,max-content); justify-content:center; gap:clamp(20px,2.1vw,30px); align-items:center}
+.hero h1{font-size:clamp(1.9375rem,4.78vw,4.25rem); font-weight:650; letter-spacing:-.018em; line-height:1.4; margin:0; max-width:none; word-break:keep-all; color:#303846}
+.hero h1 .sm{font-size:clamp(1.1875rem,2.4vw,2.125rem); font-weight:500; letter-spacing:-.015em; color:var(--ink2)}
+.hero h1 .j{color:var(--jade); font-weight:700; font-size:clamp(2.9375rem,7.02vw,6.25rem); letter-spacing:-.032em}
+.hero__cta{margin-top:clamp(26px,2.8vw,38px); display:flex; gap:10px; justify-content:flex-start; flex-wrap:wrap}
+.hero__cta .btn{height:clamp(48px,3.6vw,56px); font-size:clamp(1rem,1.24vw,1.1875rem); padding:0 clamp(18px,1.6vw,24px); border-radius:12px}
+.hero__sub{margin:clamp(20px,2.2vw,30px) 0 0; max-width:780px; font-size:clamp(1.0625rem,1.91vw,1.6875rem); font-weight:500; line-height:1.7; letter-spacing:-.012em; color:var(--ink); word-break:keep-all}
+.hero__sub .hl{color:var(--blue); font-weight:700; font-size:clamp(1.6875rem,2.82vw,2.5rem)}
 .hero__msg{background:transparent; border:0; border-radius:0; padding:0; display:flex; flex-direction:column; align-items:flex-start}
+@media(min-width:981px){ .hero__msg{border-left:1px solid var(--line2); padding-left:clamp(18px,1.7vw,26px)} }
+.hero__lead{margin:0 0 clamp(2px,.23vw,3px); font-size:clamp(1.3125rem,1.78vw,1.5625rem); font-weight:700; letter-spacing:-.03em; color:var(--ink2); word-break:keep-all}
 .hero__checks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
-.hero__checks li{display:flex; align-items:center; gap:19px; padding:clamp(11px,1.35vw,19px) 0; font-size:clamp(1rem,1.89vw,1.6875rem); font-weight:400; color:var(--ink); letter-spacing:-.02em; line-height:1.4}
+.hero__checks li{display:flex; align-items:flex-start; gap:13px; padding:clamp(11px,1.2vw,16px) 0; font-size:clamp(1.125rem,1.56vw,1.375rem); font-weight:500; color:var(--ink); letter-spacing:-.03em; line-height:1.4; word-break:keep-all}
 .hero__checks li+li{border-top:1px solid var(--line2)}
-.hero__checks li::before{content:""; flex:0 0 auto; width:clamp(17px,1.76vw,26px); height:clamp(17px,1.76vw,26px); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E6B52' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.4 5.4L20 6.6'/%3E%3C/svg%3E") center/contain no-repeat}
-@media(max-width:900px){
-  .hero__g{grid-template-columns:1fr; gap:40px}
+.hero__checks li::before{content:""; flex:0 0 auto; width:22px; height:22px; margin-top:.1em; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E6B52' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.4 5.4L20 6.6'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:980px){
+  .hero__g{grid-template-columns:1fr; gap:clamp(28px,5vw,40px)}
 }
 .hero__cap .mk{width:16px; height:16px}
 @media(max-width:720px){ .dash{grid-template-columns:1fr} .dash__l{border-right:0; border-bottom:1px solid var(--line)} }
@@ -144,7 +160,8 @@ p{margin:0}
 @media(max-width:720px){ .price{grid-template-columns:1fr} }
 
 /* ---------- faq ---------- */
-.faq{max-width:900px; margin:clamp(36px,5vw,52px) auto 0; display:grid; grid-template-columns:1fr; gap:14px; align-items:start}
+.faq{max-width:1120px; margin:clamp(36px,5vw,52px) auto 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px clamp(14px,1.6vw,20px); align-items:start}
+@media(max-width:860px){ .faq{grid-template-columns:1fr} }
 .qa{background:var(--card);border:1px solid var(--line2);border-radius:16px; overflow:hidden}
 .qa[open]{border-color:var(--line2)}
 .qa summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:22px 22px; text-align:left}
@@ -172,7 +189,8 @@ p{margin:0}
 
 /* ---------- apply ---------- */
 .apply{background:linear-gradient(rgba(8,16,72,.22),rgba(8,16,72,.22)),linear-gradient(120deg,var(--blue),#5D70F7 60%,#7C4DFF); border-radius:clamp(18px,2.4vw,24px); max-width:1080px; margin:0 auto; padding:clamp(44px,6vw,72px) clamp(22px,5vw,64px); color:#fff}
-.apply__g{display:grid; grid-template-columns:.82fr 1.18fr; gap:clamp(28px,4vw,52px); align-items:start}
+.apply__g{display:grid; grid-template-columns:minmax(0,640px); justify-content:center}
+.form__lead{margin:10px 0 20px; font-size:.9375rem; font-weight:500; line-height:1.65; color:var(--ink2); word-break:keep-all}
 .apply h2{font-size:clamp(1.5rem,3.2vw,2.25rem); font-weight:700}
 .apply h2 .m{color:#B9F8DF}
 .apply__rz{margin-top:18px; display:flex; gap:8px; flex-wrap:wrap}
@@ -295,29 +313,21 @@ p{margin:0}
   .hero__pre span{white-space:nowrap}
   .hero__sub2 .j{color:var(--jade); font-weight:500}
   /* ===== problem ===== */
-  .cause{max-width:740px; margin:0 auto; text-align:center; padding:clamp(30px,4vw,44px) clamp(24px,3.5vw,40px); background:linear-gradient(120deg,#3358F0,#1D3FD8 70%,#1A38C8); border:0; border-radius:var(--r)}
-  .cause__t{font-size:clamp(1.8125rem,4.32vw,2.6875rem); font-weight:700; letter-spacing:-.04em; line-height:1.35; color:#FFFFFF}
-  .cause__t em{font-style:normal; color:#9BF3CE}
-  .cause__d{margin-top:16px; font-size:clamp(1.0625rem,1.6vw,1.25rem); color:#DCE3FA; line-height:1.7}
-  .bridge{display:flex; justify-content:center; align-items:center; margin:clamp(28px,4vw,42px) 0 clamp(24px,3.2vw,34px)}
-  .bridge__arrow{display:block}
-  /* ===== before/after pairs ===== */
-  .pair{max-width:1060px; margin:clamp(48px,6vw,76px) auto 0; display:grid; gap:clamp(14px,1.8vw,20px)}
-  .pair__row{display:grid; grid-template-columns:1fr auto 1.12fr; align-items:stretch; gap:clamp(10px,1.6vw,18px)}
-  .pair__b,
-.pair__a{border-radius:16px; padding:clamp(22px,2.4vw,28px); text-align:left}
-  .pair__b{background:#F2F4F7; border:0; box-shadow:none}
-  .pair__b b{display:block; font-size:1.25rem; letter-spacing:-.02em; color:#5B6473; line-height:1.5; margin-bottom:8px; font-weight:700}
-  .pair__b p{font-size:1.1875rem; color:#7A8492; font-weight:500; line-height:1.6}
-  .pair__a{position:relative; overflow:hidden; background:#E4EBFA; border:0}
-  .pair__a b{display:block; font-size:1.25rem; letter-spacing:-.02em; color:var(--ink); line-height:1.5; margin-bottom:9px; font-weight:700}
-  .pair__a p{font-size:1.1875rem; color:var(--ink2); font-weight:500; line-height:1.7}
-  .pair__a p strong{color:var(--blue); font-weight:500}
-  .pair__ar{display:grid; place-items:center; padding:0 2px}
-  .pair__ar i{width:44px; height:44px; border-radius:50%; background:#fff; border:1.5px solid #C9D3FF; display:grid; place-items:center; position:relative; box-shadow:0 7px 18px -8px rgba(43,77,224,.32)}
-  .pair__ar i::after{content:""; width:11px; height:11px; border-right:2.8px solid var(--blue); border-top:2.8px solid var(--blue); transform:rotate(45deg) translate(-1px,1px)}
-  /* mini visuals */
-  @media(max-width:860px){ .pair__row{grid-template-columns:1fr} .pair__ar{padding:4px 0} .pair__ar i{transform:rotate(90deg); width:36px; height:36px} .pair__b,.pair__a{padding:22px} }
+  .cause{max-width:900px; margin:clamp(72px,8.6vw,124px) auto 0; text-align:center; padding:0; background:none; border:0; border-radius:0}
+  .cause__k{margin:0 0 12px; font-size:clamp(1.3125rem,1.92vw,1.5rem); font-weight:500; letter-spacing:-.01em; color:var(--ink2)}
+  .cause__t{font-size:clamp(2.125rem,5.04vw,3.3125rem); font-weight:700; letter-spacing:-.035em; line-height:1.4; color:var(--jade); word-break:keep-all}
+  .cause__t em{font-style:normal; color:inherit}
+  .cause__d{margin-top:18px; font-size:clamp(1.3125rem,1.92vw,1.5rem); color:var(--ink2); line-height:1.7; word-break:keep-all}
+  /* ===== 준비를 못 하는 3가지 · 세로 3단 ===== */
+  .pairv{max-width:1060px; margin:clamp(48px,6vw,76px) auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,1.8vw,20px)}
+  .pairv__c{display:flex; flex-direction:column; background:#F2F4F7; border-radius:16px; overflow:hidden}
+  .pairv__t{flex:1 1 auto; padding:clamp(22px,2.4vw,28px)}
+  .pairv__t b{display:block; font-size:1.3125rem; letter-spacing:-.025em; color:#5B6473; line-height:1.5; margin-bottom:8px; font-weight:700; word-break:keep-all}
+  .pairv__t p{font-size:1.0625rem; color:#7A8492; font-weight:500; line-height:1.6; word-break:keep-all}
+  .pairv__r{padding:clamp(20px,2.2vw,26px) clamp(22px,2.4vw,28px); border-top:1px solid #E2E6ED}
+  .pairv__r b{display:block; margin-top:10px; font-size:clamp(1.1875rem,1.5vw,1.3125rem); letter-spacing:-.03em; color:var(--ink); line-height:1.45; font-weight:700; word-break:keep-all}
+  .pair__tag{display:inline-block; font-size:.9375rem; font-weight:700; letter-spacing:.04em; color:#fff; background:var(--ink2); padding:3px 11px; border-radius:999px}
+  @media(max-width:860px){ .pairv{grid-template-columns:1fr} }
   /* ===== reviews (vetax-style,
 seamless marquee) ===== */
   .revsec{padding:clamp(26px,3.5vw,44px) 0 clamp(56px,7vw,88px); background:var(--bg); overflow:hidden}
@@ -333,54 +343,62 @@ seamless marquee) ===== */
   .rev blockquote{margin:0; font-size:1.1875rem; font-weight:500; color:var(--ink2); line-height:1.7}
   .rev figcaption{margin-top:20px; font-size:1rem; color:var(--mut); font-weight:500}
   .foot__linkbtn{background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
-.foot__in{max-width:var(--maxw); margin:0 auto; padding:0 22px; display:flex; flex-wrap:wrap; align-items:center; gap:16px clamp(20px,3vw,40px)}
-  .foot__logo{display:flex; align-items:center; gap:10px; margin:0; font-weight:500; font-size:1.25rem; letter-spacing:-.02em; color:var(--ink)}
+.foot__in{max-width:var(--maxw); margin:0 auto; padding:0 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px clamp(22px,2.2vw,32px)}
+  .foot__l{display:flex; flex-wrap:wrap; align-items:center; gap:9px clamp(13px,1.6vw,20px); min-width:0}
+  .foot__logo{display:inline-flex; align-items:center; gap:10px; margin:0; font-weight:700; font-size:1.25rem; letter-spacing:-.025em; color:var(--ink); text-decoration:none}
   .foot__logo .mk{width:30px; height:30px}
-  .foot__meta{margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:12px clamp(16px,2.4vw,30px); font-size:.9375rem; font-weight:500}
-  .foot__item{display:inline-flex; align-items:center; gap:9px; white-space:nowrap}
-  .foot__item .k{color:var(--mut)}
+  .foot__sep{width:1px; height:17px; background:var(--line2)}
+  .foot__item{display:inline-flex; align-items:center; gap:8px; white-space:nowrap; font-size:.9375rem; font-weight:500}
+  .foot__item .k{color:var(--mut); font-weight:500}
   .foot__item a{color:var(--ink2); text-decoration:none}
   .foot__item a:hover{color:var(--blue)}
-  .foot__blog{display:inline-flex; align-items:center; gap:6px; color:var(--ink2); text-decoration:none; white-space:nowrap}
-  .foot__blog:hover{color:var(--blue)}
-  .foot__linkbtn{color:var(--ink2)}
-  .foot__copy{flex:1 0 100%; margin:0; padding-top:18px; border-top:1px solid var(--line); font-size:.8125rem; color:var(--mut)}
-  .foot__copy a{color:var(--ink2); text-decoration:none}
-  .foot__copy a:hover{color:var(--blue)}
-  @media(max-width:760px){ .foot__meta{margin-left:0} }
+  .foot__linkbtn{background:none; border:0; padding:0; font:inherit; font-size:.9375rem; font-weight:500; color:var(--ink2); cursor:pointer; text-decoration:underline; text-underline-offset:3px; white-space:nowrap}
+  .foot__linkbtn:hover{color:var(--blue)}
+  .foot__copy{margin:0; font-size:.8125rem; color:var(--mut); white-space:nowrap}
+
+  .foot__qr{display:flex; align-items:stretch; gap:7px; flex:0 0 auto}
+  .qrc{display:flex; flex-direction:column; align-items:center; gap:7px; width:90px; padding:9px 8px 8px; background:#fff; border:1px solid var(--line2); border-radius:12px; text-decoration:none; transition:border-color .16s ease, box-shadow .16s ease}
+  .qrc:hover{border-color:#B9C6F2; box-shadow:0 10px 24px -14px rgba(24,29,39,.3)}
+  .qrc img{display:block; width:66px; height:66px; border-radius:3px}
+  .qrc span{font-size:.8125rem; font-weight:700; letter-spacing:-.02em; color:var(--ink2); white-space:nowrap}
+  .qrc:hover span{color:var(--blue)}
+  @media(max-width:980px){ .foot__in{justify-content:flex-start} .foot__qr{width:100%; justify-content:flex-start} }
+  @media(max-width:700px){ .foot__sep{display:none} .foot__l{gap:9px 16px} }
+  @media(max-width:420px){ .qrc{width:92px} .qrc img{width:64px; height:64px} }
   @media(prefers-reduced-motion:reduce){ .revtrack--l{animation:none} .revrow{overflow-x:auto} }
   @media(max-width:600px){ .rev{flex:0 0 min(336px, calc(100vw - 48px)); padding:24px} }
   .ssot .j{color:var(--jade)}
-  /* ===== benefits (feature -> benefit + real screens) ===== */
-  .benefit{display:grid; grid-template-columns:1fr; gap:0; max-width:1120px; margin:0 auto; background:var(--card); border:1px solid var(--line2); border-radius:20px; overflow:hidden}
-  .benefit__tx{padding:clamp(24px,3vw,38px) clamp(22px,3vw,38px) clamp(20px,2.4vw,30px); background:#E4EBFA}
-  .benefit__sh{border-top:1px solid var(--line); padding:clamp(20px,2.6vw,34px)}
-  .benefit+.benefit{margin-top:clamp(56px,6.5vw,92px)}
-  .benefit__n{color:var(--ink); font-weight:700; margin-right:16px}
-  .benefit__tx h3{font-size:clamp(1.5rem,2.52vw,2.125rem); font-weight:700; margin-top:0; line-height:1.4}
-  .benefit__tx h3 .b{color:var(--blue); white-space:nowrap}
-  .benefit__tx>p{margin-top:14px; font-size:1.0625rem; color:var(--ink2); line-height:1.7}
-  .benefit__ul{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px clamp(20px,2.6vw,36px)}
-  .benefit__ul li{display:flex; gap:10px; align-items:flex-start; font-size:1.0625rem; font-weight:500; color:var(--ink)}
-  .benefit__ul .ck{flex:0 0 auto; width:23px; height:23px; border-radius:50%; background:var(--green-soft); color:var(--green); display:grid; place-items:center; font-size:.75rem; font-weight:500; margin-top:3px}
-  .winshot{position:relative; margin:0 auto; max-width:900px; background:var(--card); border:1px solid var(--line2); border-radius:12px; overflow:hidden; box-shadow:0 14px 34px -22px rgba(17,24,39,.34)}
+  /* ===== how it works · 1·2·3·4 (박스 없이 번호로 구분) ===== */
+  .steps{max-width:1120px; margin:0 auto}
+  .step+.step{margin-top:clamp(54px,6vw,86px); padding-top:clamp(46px,5.2vw,74px); border-top:1px solid var(--line)}
+  .step__hd{display:flex; align-items:flex-start; gap:clamp(10px,1.1vw,15px)}
+  .step__n{flex:0 0 auto; font-size:clamp(1.4375rem,2.36vw,2rem); font-weight:700; letter-spacing:-.03em; color:var(--ink); line-height:1.4}
+  .step__tx{min-width:0}
+  .step__tx h3{font-size:clamp(1.4375rem,2.36vw,2rem); font-weight:700; margin:0; line-height:1.4; letter-spacing:-.03em; color:var(--ink); word-break:keep-all}
+  .step__tx h3 .b{color:var(--blue); white-space:nowrap}
+  .step__ul{list-style:none; margin:clamp(14px,1.5vw,19px) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px clamp(20px,2.6vw,36px)}
+  .step__ul li{display:flex; gap:10px; align-items:flex-start; font-size:1.0625rem; font-weight:500; color:var(--ink2)}
+  .step__ul .ck{flex:0 0 auto; width:23px; height:23px; border-radius:50%; background:var(--green-soft); color:var(--green); display:grid; place-items:center; font-size:.75rem; font-weight:500; margin-top:3px}
+  .step__sh{margin-top:clamp(24px,2.8vw,34px)}
+  .winshot{position:relative; margin:0 auto; max-width:1060px; background:var(--card); border:1px solid var(--line2); border-radius:12px; overflow:hidden; box-shadow:0 14px 34px -22px rgba(17,24,39,.34)}
   .winshot__callout{position:absolute; left:14px; bottom:14px; z-index:2; display:inline-flex; align-items:center; gap:9px; max-width:calc(100% - 28px); background:rgba(255,255,255,.97); border:1px solid #D3DBEA; box-shadow:0 12px 26px -10px rgba(17,24,39,.32); color:var(--ink); font-size:clamp(.875rem,1.35vw,1rem); font-weight:500; letter-spacing:-.02em; padding:10px 16px; border-radius:12px; line-height:1.3}
   .winshot__callout::before{content:""; flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px rgba(43,77,224,.16)}
   .winshot__bar{display:flex; align-items:center; gap:7px; padding:11px 15px; border-bottom:1px solid var(--line); background:#FBFCFE}
   .winshot__bar i{width:10px; height:10px; border-radius:50%}
   .winshot__bar i:nth-child(1){background:#F0A9A0} .winshot__bar i:nth-child(2){background:#F3D08A} .winshot__bar i:nth-child(3){background:#A9D8B0}
   .winshot__bar span{margin-left:8px; font-size:.875rem; color:var(--mut); font-weight:500}
-  .modgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(24px,3vw,38px) clamp(24px,3.4vw,48px); margin:clamp(38px,5vw,52px) auto 0; max-width:1120px; background:#E4EBFA; border-radius:20px; padding:clamp(26px,3.4vw,42px) clamp(24px,3.4vw,42px)}
-  .mod{background:none; border:0; border-radius:0; padding:0}
-  .mod__h{display:flex; align-items:baseline; gap:12px}
-  .mod__k{flex:0 0 auto; color:var(--ink); font-weight:700; font-size:clamp(1.125rem,1.55vw,1.375rem); line-height:1.35}
-  .mod__h h3{font-size:clamp(1.125rem,1.55vw,1.375rem); font-weight:700; color:var(--ink); letter-spacing:-.02em}
-  .mod__l{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px}
-  .mod__l li{display:flex; align-items:baseline; gap:9px; font-size:1.0625rem; font-weight:500; color:var(--ink2); line-height:1.5}
-  .mod__l li b{flex:0 0 auto; font-size:.875rem; font-weight:500; color:var(--blue-d); letter-spacing:.02em; min-width:22px}
-  @media(max-width:980px){ .modgrid{grid-template-columns:repeat(2,1fr)} }
-  @media(max-width:820px){ .benefit__ul{flex-direction:column; gap:10px} }
-  @media(max-width:620px){ .modgrid{grid-template-columns:1fr; gap:14px} }
+  .modgrid{display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(12px,1.5vw,20px); margin:clamp(38px,5vw,52px) auto 0; max-width:1120px; background:#E4EBFA; border-radius:20px; padding:clamp(26px,3.4vw,42px) clamp(22px,2.8vw,34px)}
+  .mod{background:none; border:0; border-radius:0; padding:clamp(13px,1.5vw,18px) 0 0; border-top:2px solid rgba(43,77,224,.26)}
+  .mod__h{display:block}
+  .mod__k{display:block; color:var(--blue); font-weight:700; font-size:clamp(1rem,1.25vw,1.125rem); line-height:1.35; letter-spacing:.02em}
+  .mod__h h3{margin-top:4px; font-size:clamp(1.25rem,1.55vw,1.375rem); font-weight:700; color:var(--ink); letter-spacing:-.025em; line-height:1.4; word-break:keep-all}
+  .mod__l{list-style:none; margin:11px 0 0; padding:0; display:grid; gap:7px}
+  .mod__l li{display:flex; align-items:baseline; gap:7px; font-size:1rem; font-weight:500; color:var(--ink2); line-height:1.45; word-break:keep-all}
+  .mod__l li b{flex:0 0 auto; font-size:.8125rem; font-weight:500; color:var(--ink); letter-spacing:.02em; min-width:20px}
+  @media(max-width:1080px){ .modgrid{grid-template-columns:repeat(3,1fr); gap:clamp(20px,2.6vw,30px)} }
+  @media(max-width:720px){ .modgrid{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:820px){ .step__ul{flex-direction:column; gap:10px} }
+  @media(max-width:460px){ .modgrid{grid-template-columns:1fr; gap:14px} }
   .winshot video{width:100%; height:auto; display:block; background:#FBFCFE}
 
   /* ===== founder (redesign) ===== */
@@ -424,6 +442,37 @@ vetax-style) ===== */
     .pflow__ar{transform:rotate(135deg); margin:1px auto}
     .pflow__caption{padding:0 12px}
   }
+
+  /* ===== VS 대비 (준비 안 된 회사 / 준비된 회사) ===== */
+  .vs{max-width:1060px; margin:clamp(40px,5vw,60px) auto 0; display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; gap:clamp(10px,1.6vw,18px)}
+  .vs__c{border-radius:16px; padding:clamp(24px,2.6vw,32px); text-align:left}
+  .vs__c--bad{background:#F2F4F7; border:1px solid transparent}
+  .vs__c--good{background:#E4EBFA; border:0;
+    box-shadow:0 1px 2px rgba(24,29,39,.04), 0 16px 34px -16px rgba(24,29,39,.16), 0 44px 76px -44px rgba(24,29,39,.16)}
+  .vs__tag{display:inline-block; font-size:1.125rem; font-weight:700; letter-spacing:-.02em; color:#7A8492}
+  .vs__c--good .vs__tag{color:#fff; background:var(--ink); padding:5px 15px; border-radius:999px}
+  .vs__hl{margin:10px 0 18px; font-size:clamp(1.625rem,3.2vw,2.25rem); font-weight:700; letter-spacing:-.03em; line-height:1.25; color:#5B6473}
+  .vs__c--good .vs__hl{color:var(--ink)}
+  .vs__l{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px}
+  .vs__l li{font-size:1.125rem; font-weight:500; line-height:1.6; color:#7A8492; word-break:keep-all; padding-left:17px; position:relative}
+  .vs__c--good .vs__l li{color:var(--ink2)}
+  .vs__l li::before{content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; border-radius:50%; background:#C3CBD6}
+  .vs__c--good .vs__l li::before{background:var(--ink)}
+  .vs__mid{display:grid; place-items:center; align-content:center; padding:0 clamp(4px,1vw,12px)}
+  .vs__vs{width:clamp(48px,4.4vw,62px); height:clamp(48px,4.4vw,62px); border-radius:50%; display:grid; place-items:center;
+    background:#fff; border:1px solid var(--line2); box-shadow:0 8px 22px -10px rgba(24,29,39,.22);
+    font-size:clamp(1rem,1.4vw,1.1875rem); font-weight:800; letter-spacing:.03em; color:var(--ink2)}
+  @media(max-width:860px){ .vs{grid-template-columns:1fr} .vs__mid{padding:2px 0; grid-auto-flow:column} }
+
+  /* ===== 숫자 카드 ===== */
+  .nums{max-width:1120px; margin:clamp(40px,5vw,58px) auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:clamp(12px,1.6vw,18px)}
+  .num{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:clamp(24px,2.6vw,30px) clamp(20px,2.2vw,26px); text-align:left}
+  .num b{display:block; font-size:clamp(2rem,3.6vw,2.75rem); font-weight:700; letter-spacing:-.04em; line-height:1.1; color:var(--blue)}
+  .num__t{display:block; margin-top:12px; font-size:1.0625rem; font-weight:700; letter-spacing:-.02em; color:var(--ink); line-height:1.5; word-break:keep-all}
+  .num__s{display:block; margin-top:7px; font-size:.9375rem; font-weight:500; color:var(--mut); line-height:1.6; word-break:keep-all}
+  .nums--jade .num b{color:var(--jade)}
+  .numnote{max-width:1120px; margin:clamp(18px,2.2vw,26px) auto 0; font-size:.9375rem; color:var(--mut); line-height:1.6}
+  .kicker-line{max-width:900px; margin:clamp(87px,10.5vw,150px) auto 0; text-align:center; font-size:clamp(1.75rem,4.2vw,2.75rem); font-weight:700; letter-spacing:-.03em; color:var(--ink); word-break:keep-all; line-height:1.45}
 
 </style>
 <script type="application/ld+json">
@@ -500,7 +549,7 @@ vetax-style) ===== */
       },
       "availableChannel": {
         "@type": "ServiceChannel",
-        "serviceUrl": "https://www.auditfy.co.kr/#apply"
+        "serviceUrl": "https://www.auditfy.co.kr/free/"
       }
     },
     {
@@ -521,7 +570,7 @@ vetax-style) ===== */
           "name": "기존 ERP를 바꿔야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 더존·SAP·자체 시스템 모두 그대로 쓰시면 됩니다. ERP에 연동하지 않고, 내려받은 시산표·분개장 파일만 올리시면 됩니다."
+            "text": "아니요. 더존·SAP·자체 시스템 모두 그대로 쓰시면 됩니다. ERP에 연동하지 않고, 내려받은 시산표·분개장 등 기초 자료만 올리시면 됩니다."
           }
         },
         {
@@ -561,7 +610,7 @@ vetax-style) ===== */
           "name": "어떤 방식으로 이용하게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "회사 단위 연간 계약입니다. 반기·연말 두 번 이용하는 방식과 연중 상시 이용하는 방식이 가능합니다."
+            "text": "회사 단위 연간 계약입니다. 연중·분기·반기·기말 등 회사가 이용하는 방식에 따라 협의하여 결정하게 됩니다."
           }
         },
         {
@@ -589,7 +638,6 @@ vetax-style) ===== */
     </a>
     <nav class="nav__links" aria-label="주 메뉴">
       <a href="#problem">문제</a>
-      <a href="#impact">해결</a>
       <a href="#features">기능</a>
       <a href="#modules">구성</a>
       <a href="#founder">만든 사람</a>
@@ -599,20 +647,19 @@ vetax-style) ===== */
     <div class="nav__sp"></div>
     <div class="nav__cta">
       <a href="#features" class="btn btn--o btn--sm">3분 제품 둘러보기</a>
-      <a href="#apply" class="btn btn--o btn--o-b btn--bd btn--sm">무료 진단 신청</a>
+      <a href="/free/" class="btn btn--o btn--o-b btn--bd btn--sm">무료 변환 신청</a>
     </div>
     <a href="#features" class="btn btn--g btn--sm nav__tour">3분 제품 둘러보기</a>
     <button class="nav__burger" id="navBurger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
   </div>
   <nav class="navmenu" id="navMenu" aria-label="모바일 메뉴" hidden>
     <a href="#problem">문제</a>
-    <a href="#impact">해결</a>
     <a href="#features">기능</a>
     <a href="#modules">구성</a>
     <a href="#founder">만든 사람</a>
     <a href="#faq">FAQ</a>
     <a href="/free/">무료 변환</a>
-    <div class="navmenu__cta"><a href="#apply" class="btn btn--p">무료 진단 신청 <span class="ar">→</span></a><a href="#features" class="btn btn--o">3분 제품 둘러보기</a></div>
+    <div class="navmenu__cta"><a href="/free/" class="btn btn--p">무료 변환 신청 <span class="ar">→</span></a><a href="#features" class="btn btn--o">3분 제품 둘러보기</a></div>
   </nav>
 </header>
 
@@ -621,122 +668,96 @@ vetax-style) ===== */
   <div class="wrap">
     <div class="hero__g">
       <div class="hero__tx rv">
-        <p class="hero__lead">매년 반복되는 회계감사 준비,<br />이제 처음부터 다시 하지 마세요.</p>
-        <h1>회계팀이<br />본질적인 것에<br />더 집중할 수 있도록,<br /><span class="j">Auditfy</span></h1>
+        <h1><span class="j">수천만 원</span><span class="sm">의 감사보수</span><br />회사는 무엇을<br />얻고 있습니까?</h1>
+        <p class="hero__sub"><span class="hl">준비된 회사일수록</span> 더 많은 가치를 누릴 수 있습니다.</p>
       </div>
       <div class="hero__msg rv">
-        <p class="hero__sub">외부감사 준비를 체계적으로 관리하는<br />Audit Readiness Platform</p>
+        <p class="hero__lead">Auditfy는…</p>
         <ul class="hero__checks">
-          <li>요청자료 사전 준비</li>
-          <li>감사보고서 초안 제시</li>
-          <li>숫자 변경효과 전체 자동 재검증</li>
-          <li>감사 대응 이력 축적</li>
+          <li>공시 일정이 흔들리지 않는 결산</li>
+          <li>감사인이 바뀌어도 일관성 있는 대응</li>
+          <li>감사 대응 야근과 추가 인력 감축</li>
+          <li>숫자가 바뀌어도 전 자료 자동 재검증</li>
         </ul>
         <div class="hero__cta">
-          <a href="#features" class="btn btn--p btn--sm">3분 제품 둘러보기 <span class="ar">→</span></a>
+          <a href="/free/" class="btn btn--p">무료 변환 신청 <span class="ar">→</span></a>
+          <a href="#features" class="btn btn--o">3분 제품 둘러보기</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== PROBLEM (반복 사이클 → 원인) ===== -->
+<!-- ===== PROBLEM (대비 → 회사가 치르는 비용 → 원인) ===== -->
 <section class="sec" id="problem">
   <div class="wrap">
-    <div class="center rv" style="max-width:720px; margin:0 auto">
-      <span class="kick">매년 반복되는 현실</span>
-      <h2 class="h2" style="margin-top:16px; font-weight:700">왜 회계감사는 매년<br />처음부터 다시 준비될까요?</h2>
+    <div class="center rv" style="max-width:760px; margin:0 auto">
+      <span class="kick">같은 감사, 다른 결과</span>
+      <h2 class="h2" style="margin-top:16px; font-weight:700">같은 감사 보수를 내고도,<br />회사가 얻는 것은 <span class="j">전혀 다릅니다.</span></h2>
     </div>
 
-    <div class="pflow rv">
-      <article class="pcard"><span class="pcard__n">1</span><p class="pcard__t">무엇을 준비해야 하는지 모른다</p></article>
-      <i class="pflow__ar" aria-hidden="true"></i>
-      <article class="pcard"><span class="pcard__n">2</span><p class="pcard__t">감사인의 자료 요청까지 기다린다</p></article>
-      <i class="pflow__ar" aria-hidden="true"></i>
-      <article class="pcard"><span class="pcard__n">3</span><p class="pcard__t">작년 파일을 찾는다</p></article>
-      <i class="pflow__ar" aria-hidden="true"></i>
-      <article class="pcard"><span class="pcard__n">4</span><p class="pcard__t">엑셀을 수정한다</p></article>
-      <i class="pflow__ar" aria-hidden="true"></i>
-      <article class="pcard"><span class="pcard__n">5</span><p class="pcard__t">숫자가 바뀌면 다시 수정한다</p></article>
+    <div class="vs rv">
+      <article class="vs__c vs__c--bad">
+        <span class="vs__tag">준비되지 않은 회사</span>
+        <p class="vs__hl">숙제검사</p>
+        <ul class="vs__l">
+          <li>요청을 받고 나서야 자료를 맞추기 시작합니다</li>
+          <li>틀린 것이 나올까 걱정하며 감사를 치릅니다</li>
+          <li>감사가 끝나면 회사에 남는 것이 없습니다</li>
+        </ul>
+      </article>
+      <div class="vs__mid"><span class="vs__vs">VS</span></div>
+      <article class="vs__c vs__c--good">
+        <span class="vs__tag">준비된 회사</span>
+        <p class="vs__hl">전문가 과외</p>
+        <ul class="vs__l">
+          <li>사전 준비된 상태로 감사에 대응합니다</li>
+          <li>혹여 놓친 항목을 전문가에게 다시 점검받습니다</li>
+          <li>감사 대응 이력이 회사의 자산으로 쌓입니다</li>
+        </ul>
+      </article>
     </div>
-    <p class="pflow__caption rv">그리고 매년, 이 과정을 처음부터 다시 반복합니다.</p>
 
+    <p class="kicker-line rv">그럼에도 불구하고,<br />왜 준비를 못 할까요?</p>
 
-    <div class="bridge rv" aria-hidden="true">
-      <svg class="bridge__arrow" width="24" height="62" viewBox="0 0 24 62" fill="none" aria-hidden="true">
-        <path d="M12 3 V22" stroke="#181D27" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M4 31 L12 40 L20 31" stroke="#181D27" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M4 45 L12 54 L20 45" stroke="#181D27" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    <div class="pairv rv stg">
+      <article class="pairv__c">
+        <div class="pairv__t">
+          <b>&ldquo;뭐부터 준비해야 할지 모르겠어요&rdquo;</b>
+          <p>감사인이 요청자료 리스트를 보내줄 때까지 기다립니다.</p>
+        </div>
+        <div class="pairv__r">
+          <span class="pair__tag">리스크</span>
+          <b>급박한 준비, 결산 일정 지연</b>
+        </div>
+      </article>
+      <article class="pairv__c">
+        <div class="pairv__t">
+          <b>&ldquo;작년 최종 파일 찾는 게 더 힘들어요&rdquo;</b>
+          <p>최종본과 버전이 담당자마다 흩어져 있습니다.</p>
+        </div>
+        <div class="pairv__r">
+          <span class="pair__tag">리스크</span>
+          <b>담당자 부재, 인수인계 손실 비용</b>
+        </div>
+      </article>
+      <article class="pairv__c">
+        <div class="pairv__t">
+          <b>&ldquo;숫자 하나 바뀌면 버전이 꼬여요&rdquo;</b>
+          <p>수정할 때마다 관련 자료를 손으로 다시 맞춥니다.</p>
+        </div>
+        <div class="pairv__r">
+          <span class="pair__tag">리스크</span>
+          <b>반복 수정, 인적 오류</b>
+        </div>
+      </article>
     </div>
 
     <div class="cause rv">
-      <p class="cause__t">문제는 사람이 아니라, <em>체계의 부재</em>.</p>
-      <p class="cause__d">담당자의 기억으로 엑셀을 만드는 구조에서는 경험이 쌓이지 않지만,<br />Auditfy가 있다면 감사 대응은 회사의 자산이 됩니다.</p>
+      <p class="cause__k">문제의 원인은</p>
+      <p class="cause__t">&ldquo;개인의 역량이 아니라, <em>체계의 부재</em>&rdquo;</p>
+      <p class="cause__d">담당자의 기억과 엑셀에 의존하는 구조에서는, 누가 와도 결과가 같습니다.</p>
     </div>
-  </div>
-</section>
-
-<!-- ===== SOLUTION (dramatic before/after) ===== -->
-<section class="sec sec--tight" id="impact">
-  <div class="wrap">
-    <div class="center rv" style="max-width:760px; margin:0 auto">
-      <span class="kick">Before &amp; After</span>
-      <h2 class="h2" style="margin-top:16px; font-weight:700">감사를 두려워하는 회사와<br />활용하는 회사의 차이는 <span class="j">준비</span>입니다.</h2>
-    </div>
-
-    <div class="pair rv stg">
-
-      <div class="pair__row">
-        <div class="pair__b">
-          <b>금요일 오후, 요청 메일이 와야 움직입니다</b>
-          <p>리스트를 받고 나서야 자료를 만들기 시작합니다.</p>
-        </div>
-        <div class="pair__ar" aria-hidden="true"><i></i></div>
-        <div class="pair__a">
-          <b>요청 메일이 오기 전에, 체크리스트가 준비됩니다</b>
-          <p>회사 상황에 맞는 요청자료가 미리 구성됩니다. 감사인의 자료 요청 메일이 오면 빠진 항목만 확인하면 끝입니다.</p>
-        </div>
-      </div>
-
-      <div class="pair__row">
-        <div class="pair__b">
-          <b>기록이 없으니, 기억에 의존합니다</b>
-          <p>작년 파일은 찾는 데 반나절, 이해하는 데 또 반나절입니다.</p>
-        </div>
-        <div class="pair__ar" aria-hidden="true"><i></i></div>
-        <div class="pair__a">
-          <b>작년 대응이 그대로 남아 있습니다</b>
-          <p>요청자료·질의·답변이 연도별로 쌓여 검색 한 번으로 확인됩니다.</p>
-        </div>
-      </div>
-
-      <div class="pair__row">
-        <div class="pair__b">
-          <b>결산 따로, 감사 준비 따로</b>
-          <p>같은 숫자로 두 번 일합니다.</p>
-        </div>
-        <div class="pair__ar" aria-hidden="true"><i></i></div>
-        <div class="pair__a">
-          <b>결산과 동시에 감사 준비가 진행됩니다.</b>
-          <p>결산 자료를 등록하는 것만으로 감사 대응 자료가 함께 만들어집니다.</p>
-        </div>
-      </div>
-
-      <div class="pair__row">
-        <div class="pair__b">
-          <b>숫자 하나 바뀌면, 처음부터 다시</b>
-          <p>수정사항이 나올 때마다 관련 자료를 다시 만듭니다.</p>
-        </div>
-        <div class="pair__ar" aria-hidden="true"><i></i></div>
-        <div class="pair__a">
-          <b>숫자가 바뀌면, 연결된 자료가 함께 바뀝니다</b>
-          <p>본문·주석·관련 산출물이 연결되어 반복 입력과 재대조가 사라집니다.</p>
-        </div>
-      </div>
-
-    </div>
-
   </div>
 </section>
 
@@ -745,79 +766,90 @@ vetax-style) ===== */
   <div class="wrap">
     <div class="center rv" style="max-width:820px; margin:0 auto">
       <span class="kick">How it works</span>
-      <h2 class="h2" style="margin-top:16px; font-weight:700">결산부터 감사보고서까지,<br /><span class="j">하나의 흐름</span>으로 연결합니다.</h2>
-      <p class="sub">Auditfy는 AI를 활용해 모든 자료를 하나로 연결합니다.</p>
+      <h2 class="h2" style="margin-top:16px; font-weight:700">결산부터 감사보고서까지,<br /><span class="j">AI</span>를 활용하여 <span class="j">자동화</span>하고 연결합니다.</h2>
     </div>
 
-    <div style="margin-top:clamp(30px,4vw,46px)">
-    <div class="benefit">
-      <div class="benefit__tx rv">
-                <h3><span class="benefit__n">1</span>기초 자료를 업로드하면 계정별 <span class="b">Lead Schedule</span> 자동 완성</h3>
-        <ul class="benefit__ul">
-          <li><span class="ck">✓</span>계정별 특성을 반영한 Lead Schedule 작성</li>
-          <li><span class="ck">✓</span>계정별 증감의 세부내역 드릴다운</li>
-          <li><span class="ck">✓</span>시산표와 자동 대사</li>
-        </ul>
-      </div>
-      <div class="benefit__sh rv">
-        <figure class="winshot">
+    <div class="steps" style="margin-top:clamp(68px,9vw,104px)">
+      <article class="step rv">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">1.</span>
+          <div class="step__tx">
+            <h3>기초 자료를 업로드하면 계정별 <span class="b">Lead Schedule</span> 자동 완성</h3>
+            <ul class="step__ul">
+              <li><span class="ck">✓</span>계정별 특성을 반영한 Lead Schedule 작성</li>
+              <li><span class="ck">✓</span>계정별 증감의 세부내역 드릴다운</li>
+              <li><span class="ck">✓</span>시산표와 자동 대사</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step__sh">
+          <figure class="winshot">
           <div class="winshot__bar"><i></i><i></i><i></i><span>Auditfy · A3 자료 업로드 → C2 리드 스케줄</span></div>
           <span class="winshot__callout">분개장 드릴다운 · 합계 일치</span>
           <video class="winshot__v" poster="demo-01-lead-schedule-poster.webp" width="1120" height="816" muted loop playsinline preload="none" disablepictureinpicture aria-label="시산표를 올리면 리드 스케줄이 자동 생성되는 화면" data-src="demo-01-lead-schedule.mp4"></video>
-        </figure>
-      </div>
-    </div>
-    <div class="benefit">
-      <div class="benefit__tx rv">
-                <h3><span class="benefit__n">2</span>기초자료 기반 <span class="b">현금흐름표</span> 자동 완성</h3>
-        <ul class="benefit__ul">
-          <li><span class="ck">✓</span>영업·투자·재무활동 구분과 조정 항목 자동 반영</li>
-          <li><span class="ck">✓</span>직접법과 간접법 비교</li>
-          <li><span class="ck">✓</span>재무제표와 자동 대사</li>
-        </ul>
-      </div>
-      <div class="benefit__sh rv">
-        <figure class="winshot">
+          </figure>
+        </div>
+      </article>
+      <article class="step rv">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">2.</span>
+          <div class="step__tx">
+            <h3>기초자료 기반 <span class="b">현금흐름표</span> 자동 완성</h3>
+            <ul class="step__ul">
+              <li><span class="ck">✓</span>영업·투자·재무활동 구분과 조정 항목 자동 반영</li>
+              <li><span class="ck">✓</span>직접법과 간접법 비교</li>
+              <li><span class="ck">✓</span>재무제표와 자동 대사</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step__sh">
+          <figure class="winshot">
           <div class="winshot__bar"><i></i><i></i><i></i><span>Auditfy · C3 현금흐름표</span></div>
           <span class="winshot__callout">자동 검산 4종 모두 통과</span>
           <video class="winshot__v" poster="demo-02-cashflow-poster.webp" width="1120" height="816" muted loop playsinline preload="none" disablepictureinpicture aria-label="현금흐름표가 자동 생성되고 검산 4종을 통과하는 화면" data-src="demo-02-cashflow.mp4"></video>
-        </figure>
-      </div>
-    </div>
-    <div class="benefit">
-      <div class="benefit__tx rv">
-                <h3><span class="benefit__n">3</span>당기 감사보고서 <span class="b">초안 제시</span></h3>
-        <ul class="benefit__ul">
-          <li><span class="ck">✓</span>전기 감사보고서 기반 당기 양식 제시</li>
-          <li><span class="ck">✓</span>당기 숫자 자동 반영 및 대사</li>
-          <li><span class="ck">✓</span>주석 완전성 검토</li>
-        </ul>
-      </div>
-      <div class="benefit__sh rv">
-        <figure class="winshot">
+          </figure>
+        </div>
+      </article>
+      <article class="step rv">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">3.</span>
+          <div class="step__tx">
+            <h3>당기 감사보고서 <span class="b">초안 제시</span></h3>
+            <ul class="step__ul">
+              <li><span class="ck">✓</span>전기 감사보고서 기반 당기 양식 제시</li>
+              <li><span class="ck">✓</span>당기 숫자 자동 반영 및 대사</li>
+              <li><span class="ck">✓</span>주석 완전성 검토</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step__sh">
+          <figure class="winshot">
           <div class="winshot__bar"><i></i><i></i><i></i><span>Auditfy · D1 재무제표 초안 → D2 주석 작성</span></div>
           <span class="winshot__callout">당기 숫자 자동 반영</span>
           <video class="winshot__v" poster="demo-03-report-draft-poster.webp" width="1120" height="816" muted loop playsinline preload="none" disablepictureinpicture aria-label="당기·전기 두 열이 채워진 재무제표 초안과 주석 완전성 검토 화면" data-src="demo-03-report-draft.mp4"></video>
-        </figure>
-      </div>
-    </div>
-    <div class="benefit">
-      <div class="benefit__tx rv">
-                <h3><span class="benefit__n">4</span>올해의 감사 대응이, <span class="b">내년의 준비</span></h3>
-        <ul class="benefit__ul">
-          <li><span class="ck">✓</span>질의·답변·제출자료 연도별로 축적</li>
-          <li><span class="ck">✓</span>감사수정사항 관리 및 최종본 보관</li>
-          <li><span class="ck">✓</span>차년도 체크리스트와 예상 질의에 반영</li>
-        </ul>
-      </div>
-      <div class="benefit__sh rv">
-        <figure class="winshot">
+          </figure>
+        </div>
+      </article>
+      <article class="step rv">
+        <div class="step__hd">
+          <span class="step__n" aria-hidden="true">4.</span>
+          <div class="step__tx">
+            <h3>올해의 감사 대응이, <span class="b">내년의 준비</span></h3>
+            <ul class="step__ul">
+              <li><span class="ck">✓</span>질의·답변·제출자료 연도별로 축적</li>
+              <li><span class="ck">✓</span>감사수정사항 관리 및 최종본 보관</li>
+              <li><span class="ck">✓</span>차년도 체크리스트와 예상 질의에 반영</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step__sh">
+          <figure class="winshot">
           <div class="winshot__bar"><i></i><i></i><i></i><span>Auditfy · F3 차년도 이월 → F2 변경사항 관리</span></div>
           <span class="winshot__callout">영구조서·이월 항목 자동 승계</span>
           <video class="winshot__v" poster="demo-04-carryover-poster.webp" width="1120" height="816" muted loop playsinline preload="none" disablepictureinpicture aria-label="영구조서와 차년도 이월 항목, 감사인 질의 이력이 축적된 화면" data-src="demo-04-carryover.mp4"></video>
-        </figure>
-      </div>
-    </div>
+          </figure>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -827,7 +859,7 @@ vetax-style) ===== */
   <div class="wrap">
     <div class="center rv" style="max-width:760px; margin:0 auto">
       <span class="kick">제품 구성</span>
-      <h2 class="h2" style="margin-top:16px; font-weight:700"><span class="j">감사 한 사이클</span>이,<br />전부 그대로 들어 있습니다.</h2>
+      <h2 class="h2" style="margin-top:16px; font-weight:700"><span class="j">감사 전 사이클</span>을<br />시기별로 모두 구현하였습니다.</h2>
     </div>
     <div class="modgrid rv stg">
       <article class="mod">
@@ -843,7 +875,7 @@ vetax-style) ===== */
         <ul class="mod__l"><li><b>C1</b>재무제표 분석</li><li><b>C2</b>리드 스케줄</li><li><b>C3</b>현금흐름표</li><li><b>C4</b>전표 분석</li><li><b>C5</b>감사 제출자료</li></ul>
       </article>
       <article class="mod">
-        <div class="mod__h"><span class="mod__k">D</span><h3>감사보고서 초안 작성</h3></div>
+        <div class="mod__h"><span class="mod__k">D</span><h3>감사보고서 초안</h3></div>
         <ul class="mod__l"><li><b>D1</b>재무제표 초안</li><li><b>D2</b>주석 작성</li><li><b>D3</b>DSD 변환</li></ul>
       </article>
       <article class="mod">
@@ -858,80 +890,6 @@ vetax-style) ===== */
   </div>
 </section>
 
-<!-- ===== REVIEWS (vetax-style, seamless marquee) ===== -->
-<section class="revsec" id="reviews">
-  <div class="revwrap">
-    <div class="revrow">
-      <div class="revtrack revtrack--l">
-      <figure class="rev">
-        <p class="rev__ti">감사 준비 시간이 확 줄었어요</p>
-        <blockquote>매년 요청자료를 처음부터 만들었는데, 이제는 준비된 자료를 확인만 하면 됩니다. 밤새 엑셀 붙잡던 시간이 사라졌어요.</blockquote>
-        <figcaption>제조업 A사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev">
-        <p class="rev__ti">작년 기록이 남아 있어 든든합니다</p>
-        <blockquote>감사인이 "작년엔 어떻게 하셨죠?" 물어도 검색 한 번이면 끝. 담당자가 바뀌어도 대응이 흔들리지 않습니다.</blockquote>
-        <figcaption>중견기업 B사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev">
-        <p class="rev__ti">결산과 감사 준비가 한 번에</p>
-        <blockquote>1~3월이 늘 지옥이었는데, 결산하면서 감사 자료가 같이 만들어지니 야근이 눈에 띄게 줄었습니다.</blockquote>
-        <figcaption>서비스업 C사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev">
-        <p class="rev__ti">숫자가 바뀌어도 다시 안 만듭니다</p>
-        <blockquote>수정사항이 나올 때마다 처음부터 다시 하던 게 번거로웠는데, 연결된 자료가 알아서 갱신되니 한결 수월합니다.</blockquote>
-        <figcaption>유통업 D사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev">
-        <p class="rev__ti">비회계사도 충분히 씁니다</p>
-        <blockquote>팀에 회계사가 없어 불안했는데, 화면이 감사 순서대로 안내해주니 무엇을 준비할지 명확해졌습니다.</blockquote>
-        <figcaption>IT기업 E사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev" aria-hidden="true">
-        <p class="rev__ti">감사 준비 시간이 확 줄었어요</p>
-        <blockquote>매년 요청자료를 처음부터 만들었는데, 이제는 준비된 자료를 확인만 하면 됩니다. 밤새 엑셀 붙잡던 시간이 사라졌어요.</blockquote>
-        <figcaption>제조업 A사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev" aria-hidden="true">
-        <p class="rev__ti">작년 기록이 남아 있어 든든합니다</p>
-        <blockquote>감사인이 "작년엔 어떻게 하셨죠?" 물어도 검색 한 번이면 끝. 담당자가 바뀌어도 대응이 흔들리지 않습니다.</blockquote>
-        <figcaption>중견기업 B사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev" aria-hidden="true">
-        <p class="rev__ti">결산과 감사 준비가 한 번에</p>
-        <blockquote>1~3월이 늘 지옥이었는데, 결산하면서 감사 자료가 같이 만들어지니 야근이 눈에 띄게 줄었습니다.</blockquote>
-        <figcaption>서비스업 C사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev" aria-hidden="true">
-        <p class="rev__ti">숫자가 바뀌어도 다시 안 만듭니다</p>
-        <blockquote>수정사항이 나올 때마다 처음부터 다시 하던 게 번거로웠는데, 연결된 자료가 알아서 갱신되니 한결 수월합니다.</blockquote>
-        <figcaption>유통업 D사 · 회계팀</figcaption>
-      </figure>
-      <figure class="rev" aria-hidden="true">
-        <p class="rev__ti">비회계사도 충분히 씁니다</p>
-        <blockquote>팀에 회계사가 없어 불안했는데, 화면이 감사 순서대로 안내해주니 무엇을 준비할지 명확해졌습니다.</blockquote>
-        <figcaption>IT기업 E사 · 회계팀</figcaption>
-      </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CTA BANNER ===== -->
-<section class="band-blue">
-  <div class="ctab rv">
-    <div class="ctab__in">
-      <span class="ctab__kick">먼저 써보고 판단하세요</span>
-      <h3>전기 감사보고서를 당기 감사보고서 양식으로<br />롤포워드하고, 양식을 무료로 전달드립니다.</h3>
-      <p>설명을 듣는 것보다 결과물을 직접 보는 편이 빠릅니다. 신청하세요.</p>
-      <a href="#apply" class="btn btn--p">감사보고서 무료 변환 신청 <span class="ar">→</span></a>
-      <a href="/free/" class="ctab__more">받으실 엑셀 파일 미리 보기 →</a>
-      <p class="ctab__note">외부감사 대상 법인의 감사보고서는 DART에 공시되는 공개 자료입니다. 내부 자료를 따로 제출하실 필요가 없습니다.</p>
-    </div>
-  </div>
-</section>
-
 <!-- ===== FOUNDER (split, image right) ===== -->
 <section class="sec" id="founder">
   <div class="wrap">
@@ -942,20 +900,14 @@ vetax-style) ===== */
           <!-- 정식 출범 시 <img src="founder.jpg" alt="창업자" /> 로 교체 -->
           <svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="#A9B8D8"/><path d="M20 85c0-17 13-28 30-28s30 11 30 28z" fill="#A9B8D8"/></svg>
         </div>
-        <h2 class="founder2__hl">회계팀이 야근으로 버티는 구조를,<br />바꾸고 싶습니다.</h2>
-        <p class="founder2__cred">공인회계사 · 빅4 회계법인 외부감사 15년</p>
+        <h2 class="founder2__hl">감사인이 무엇을 보는지,<br />15년 동안 현장에서 확인했습니다.</h2>
+        <p class="founder2__cred">공인회계사 &middot; 빅4 회계법인 외부감사 15년</p>
       </div>
       <div class="founder2__r rv">
-        <p>15년 동안 수백 번의 회계감사를 현장에서 경험하면서 한 가지 공통점을 발견했습니다. 회계감사는 매년 반복되는데, 대부분의 회사는 매년 처음부터 다시 준비한다는 사실입니다.</p>
-        <p>그 이유는 사람의 역량이 부족해서가 아니었습니다. 회사 안에 회계감사 대응을 위한 체계가 없었기 때문입니다. 담당자의 경험에 의존하고, 작년 파일을 찾아 수정하며, 같은 과정을 반복하는 것이 너무나 당연한 현실이었습니다.</p>
-        <p>Auditfy는 이 문제를 해결하기 위해 시작했습니다. 15년 동안 감사인으로 쌓아온 경험을 개인의 노하우로 남기지 않고, 누구나 활용할 수 있는 업무 체계로 만들었습니다.</p>
-        <p>회계감사는 사람의 경험에 의존하는 업무가 아니라, 회사의 체계로 이어져야 한다고 믿습니다. Auditfy가 그 변화를 함께 만들겠습니다.</p>
+        <p>외부감사 대상 회사를 100곳 넘게 담당하면서, 회사가 받는 감사의 질이 회사의 준비 수준에서 갈린다는 것을 반복해서 봤습니다. 같은 보수를 내고도 어떤 회사는 점검을 받고, 어떤 회사는 숙제검사를 받습니다.</p>
+        <p>그 차이는 담당자의 능력이 아니었습니다. 회사 안에 감사 대응 체계가 있느냐 없느냐였습니다. 체계가 없으면 매년 같은 일을 처음부터 다시 합니다.</p>
+        <p>그래서 감사인이 확인하는 순서와 양식을 그대로 제품으로 옮겼습니다. 공시된 감사보고서 334건에 직접 넣어 검증식이 맞는지 한 칸씩 확인했고, 96.6%가 일치했습니다. 개인의 노하우로 두지 않고, 회사가 쓸 수 있는 체계로 만들겠습니다.</p>
       </div>
-    </div>
-    <div class="founder2__stats rv">
-      <div class="fstat"><b>15년+ 현장 경험</b><span>외부감사 현장에서 축적한 실무 경험</span></div>
-      <div class="fstat"><b>감사인의 검토 순서</b><span>감사인이 무엇을 먼저 확인하는지 제품에 반영</span></div>
-      <div class="fstat"><b>회사에 남는 대응 이력</b><span>반복되는 감사 대응을 축적되는 업무로 전환</span></div>
     </div>
   </div>
 </section>
@@ -985,7 +937,7 @@ vetax-style) ===== */
           <span class="qa__tag">교체 불필요</span>
           <span class="qa__ic" aria-hidden="true"></span>
         </summary>
-        <div class="qa__a"><div class="qa__body"><p class="qa__lead">아니요. 더존·SAP·자체 시스템 모두 그대로 쓰시면 됩니다. ERP에 연동하지 않고, 내려받은 시산표·분개장 파일만 올리시면 됩니다.</p></div></div>
+        <div class="qa__a"><div class="qa__body"><p class="qa__lead">아니요. 더존·SAP·자체 시스템 모두 그대로 쓰시면 됩니다. ERP에 연동하지 않고, 내려받은 시산표·분개장 등 기초 자료만 올리시면 됩니다.</p></div></div>
       </details>
       <details class="qa">
         <summary>
@@ -1030,7 +982,7 @@ vetax-style) ===== */
           <span class="qa__tag">회사 단위 연간 계약</span>
           <span class="qa__ic" aria-hidden="true"></span>
         </summary>
-        <div class="qa__a"><div class="qa__body"><p class="qa__lead">회사 단위 연간 계약입니다. 반기·연말 두 번 이용하는 방식과 연중 상시 이용하는 방식이 가능합니다.</p></div></div>
+        <div class="qa__a"><div class="qa__body"><p class="qa__lead">회사 단위 연간 계약입니다. 연중·분기·반기·기말 등 회사가 이용하는 방식에 따라 협의하여 결정하게 됩니다.</p></div></div>
       </details>
       <details class="qa">
         <summary>
@@ -1045,51 +997,16 @@ vetax-style) ===== */
   </div>
 </section>
 
-<!-- ===== APPLY ===== -->
-<section class="sec" id="apply" style="padding-top:0; padding-bottom:clamp(40px,5vw,56px)">
-  <div class="wrap">
-    <div class="apply rv">
-      <div class="apply__g">
-        <div>
-          <h2>감사인이 보기 전에,<br /><span class="m">Auditfy</span>가 먼저 봅니다</h2>
-          <div class="apply__rz"><span>무료</span><span>카드 등록 없음</span><span>도입 의무 없음</span><span>2분 소요</span></div>
-          <div class="bonus">
-            <p class="bonus__label">무료로 받아보실 수 있는 것</p>
-            <div class="bonus__i"><span class="n">A</span><div><b>감사보고서 양식 롤포워드 (무료)</b><span>전기 보고서 구조를 그대로 이어받아 당기 양식으로 만들어 드립니다</span></div></div>
-            <div class="bonus__i"><span class="n">B</span><div><b>감사 준비 상태 진단 (무료)</b><span>외부감사 15년 관점에서 위험·누락 항목을 1:1로 짚어 드립니다</span></div></div>
-          </div>
-        </div>
-        <div class="form" id="form">
-          <div class="form__in">
-            <h3>무료로 먼저 받아보기</h3>
-            <div class="field">
-              <span class="flabel">신청 항목 <span class="fopt">(복수 선택 가능)</span></span>
-              <div class="picks">
-                <label class="pick"><input type="checkbox" id="f_svc1" checked /><span>감사보고서 양식 <b>롤포워드 (무료)</b><i>전기 보고서 1건</i></span></label>
-                <label class="pick"><input type="checkbox" id="f_svc2" /><span>감사 준비 상태 <b>진단 (무료)</b><i>1:1 결과 설명</i></span></label>
-              </div>
-            </div>
-            <div class="field"><label for="f_co">회사명</label><input id="f_co" type="text" placeholder="예: 주식회사 ABC" autocomplete="organization" /></div>
-            <div class="field"><label for="f_nm">담당자</label><input id="f_nm" type="text" placeholder="예: 김민수" autocomplete="name" /></div>
-            <div class="field"><label for="f_ti">직책</label><input id="f_ti" type="text" placeholder="예: 회계팀장" autocomplete="organization-title" /></div>
-            <div class="field"><label for="f_em">이메일</label><input id="f_em" type="email" placeholder="name@company.co.kr" autocomplete="email" /></div>
-            <div class="field"><label for="f_ph">연락처</label><input id="f_ph" type="tel" placeholder="010-0000-0000" autocomplete="tel" /></div>
-            <div class="consent">
-              <label class="consent__box"><input type="checkbox" id="f_agree" /><span><i class="req">[필수]</i> 개인정보 수집·이용에 동의합니다.</span></label>
-              <button type="button" class="consent__link js-privacy">자세히 보기</button>
-            </div>
-            <input id="f_hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
-            <button class="btn btn--p" id="submit">무료로 신청하기 <span class="ar">→</span></button>
-            <p class="ferror" id="ferror" role="alert" aria-live="assertive" hidden></p>
-            <p class="fnote">신청 내용은 안내 목적 외에 사용하지 않습니다.</p>
-          </div>
-          <div class="form__ok">
-            <div class="big">✓</div>
-            <b>신청이 접수되었습니다</b>
-            <p>접수 확인 메일을 보내 드렸습니다.<br />3영업일 안에 결과를 보내 드리겠습니다.</p>
-          </div>
-        </div>
-      </div>
+<!-- ===== CTA BANNER ===== -->
+<section class="band-blue">
+  <div class="ctab rv">
+    <div class="ctab__in">
+      <span class="ctab__kick">먼저 써보고 판단하세요</span>
+      <h3>전기 감사보고서를 당기 감사보고서 양식으로<br />롤포워드하고, 양식을 무료로 전달드립니다.</h3>
+      <p>설명을 듣는 것보다 결과물을 직접 보는 편이 빠릅니다. 신청하세요.</p>
+      <a href="/free/" class="btn btn--p">감사보고서 무료 변환 신청 <span class="ar">→</span></a>
+      <a href="/free/" class="ctab__more">받으실 엑셀 파일 미리 보기 →</a>
+      <p class="ctab__note">외부감사 대상 법인의 감사보고서는 DART에 공시되는 공개 자료입니다.<br />내부 자료를 따로 제출하실 필요가 없습니다.</p>
     </div>
   </div>
 </section>
@@ -1097,14 +1014,28 @@ vetax-style) ===== */
 <!-- ===== FOOTER ===== -->
 <footer class="foot">
   <div class="foot__in">
-    <div class="foot__logo"><svg class="mk" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M15 85 48 21" stroke="#1E6B52" stroke-width="13" stroke-linecap="round"/><path d="M85 85 52 21" stroke="#16243A" stroke-width="13" stroke-linecap="round"/><path d="M52 21 69 11" stroke="#16243A" stroke-width="13" stroke-linecap="round"/><path d="M83 4 74 22 62 2Z" fill="#16243A"/><path d="M31 55Q50 42 69 55" stroke="#1E6B52" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="56" r="8.2" fill="#16243A"/><circle cx="47" cy="53" r="2.3" fill="#fff"/></svg>Auditfy</div>
-    <div class="foot__meta">
+    <div class="foot__l">
+      <a class="foot__logo" href="#top"><svg class="mk" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M15 85 48 21" stroke="#1E6B52" stroke-width="13" stroke-linecap="round"/><path d="M85 85 52 21" stroke="#16243A" stroke-width="13" stroke-linecap="round"/><path d="M52 21 69 11" stroke="#16243A" stroke-width="13" stroke-linecap="round"/><path d="M83 4 74 22 62 2Z" fill="#16243A"/><path d="M31 55Q50 42 69 55" stroke="#1E6B52" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="56" r="8.2" fill="#16243A"/><circle cx="47" cy="53" r="2.3" fill="#fff"/></svg> Auditfy</a>
+      <span class="foot__sep" aria-hidden="true"></span>
       <span class="foot__item"><span class="k">문의</span><a href="mailto:hello@auditfy.co.kr">hello@auditfy.co.kr</a></span>
       <span class="foot__item"><span class="k">Tel</span><a href="tel:01056747722">010-5674-7722</a></span>
-      <a class="foot__blog" href="https://blog.naver.com/castle_god" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><text x="12" y="16.4" text-anchor="middle" font-size="8.4" font-weight="500" fill="#fff" font-family="-apple-system,Segoe UI,sans-serif">blog</text></svg>블로그</a>
       <button type="button" class="js-privacy foot__linkbtn">개인정보 수집·이용 안내</button>
+      <p class="foot__copy">&copy; 2026 Auditfy</p>
     </div>
-    <p class="foot__copy"><a href="https://www.auditfy.co.kr/">auditfy.co.kr</a> · © 2026 Auditfy. All rights reserved.</p>
+    <div class="foot__qr">
+      <a class="qrc" href="https://blog.naver.com/castle_god" target="_blank" rel="noopener">
+        <img src="qr-blog.svg" alt="네이버 블로그 QR 코드" width="66" height="66" loading="lazy" decoding="async" />
+        <span>블로그</span>
+      </a>
+      <a class="qrc" href="https://www.linkedin.com/in/seongshin-kim-1797a71a5/" target="_blank" rel="noopener">
+        <img src="qr-linkedin.svg" alt="링크드인 QR 코드" width="66" height="66" loading="lazy" decoding="async" />
+        <span>링크드인</span>
+      </a>
+      <a class="qrc" href="/free/">
+        <img src="qr-free.svg" alt="감사보고서 무료 변환 신청 QR 코드" width="66" height="66" loading="lazy" decoding="async" />
+        <span>무료 변환</span>
+      </a>
+    </div>
   </div>
 </footer>
 
@@ -1114,15 +1045,15 @@ vetax-style) ===== */
   <div class="modal__cd" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
     <button class="modal__x" id="privacyClose" aria-label="닫기">✕</button>
     <h3 id="privacyTitle">개인정보 수집·이용 안내</h3>
-    <p class="in">Auditfy는 무료 진단 신청 처리를 위해 아래와 같이 최소한의 정보를 수집·이용합니다.</p>
+    <p class="in">Auditfy는 무료 변환 신청 처리를 위해 아래와 같이 최소한의 정보를 수집·이용합니다.</p>
     <table class="mtbl">
       <tr><th>수집 항목</th><td>회사명, 담당자 성명, 직책, 이메일, 연락처</td></tr>
-      <tr><th>이용 목적</th><td>무료 진단 신청 접수 및 상담 연락</td></tr>
+      <tr><th>이용 목적</th><td>무료 변환 신청 접수 및 상담 연락</td></tr>
       <tr><th>보유·이용 기간</th><td>목적 달성(상담 종료) 후 6개월 이내 파기. 단, 관계 법령에 따라 보관이 필요한 경우 해당 기간 동안 보관합니다.</td></tr>
       <tr><th>담당·문의처</th><td>Auditfy 운영팀 · <a href="mailto:hello@auditfy.co.kr">hello@auditfy.co.kr</a></td></tr>
     </table>
-    <p class="mnote">귀하는 동의를 거부할 권리가 있으며, 동의를 거부할 경우 무료 진단 신청이 제한됩니다. 수집된 정보의 열람·정정·삭제 및 동의 철회는 <a href="mailto:hello@auditfy.co.kr">hello@auditfy.co.kr</a> 으로 요청하실 수 있습니다.</p>
-    <p class="mfine">※ 본 안내는 무료 진단 신청에 한해 적용되며, 정식 서비스 출시 시 별도의 개인정보 처리방침이 제공됩니다.</p>
+    <p class="mnote">귀하는 동의를 거부할 권리가 있으며, 동의를 거부할 경우 무료 변환 신청이 제한됩니다. 수집된 정보의 열람·정정·삭제 및 동의 철회는 <a href="mailto:hello@auditfy.co.kr">hello@auditfy.co.kr</a> 으로 요청하실 수 있습니다.</p>
+    <p class="mfine">※ 본 안내는 무료 변환 신청에 한해 적용되며, 정식 서비스 출시 시 별도의 개인정보 처리방침이 제공됩니다.</p>
     <button class="btn btn--p modal__ok" id="privacyOk">확인</button>
   </div>
 </div>
@@ -1131,7 +1062,7 @@ vetax-style) ===== */
 <script src="/track.js"></script>
 <script>
 (function(){
-  // ── 진단 신청 폼 → Apps Script(구글 시트) 전송 ──
+  // ── 무료 변환 신청 폼 → Apps Script(구글 시트) 전송 ──
   // 주소는 /config.js 한 곳에만 있다 (/free 일곱 페이지도 같은 파일을 읽는다).
   // 신청은 시트「신청」에 쌓이고 신청자에게 접수 메일이 자동 발송된다.
   // 서버가 요구하는 필수 항목: company, name, title, email, phone(숫자 9자 이상), agree=yes
@@ -1171,8 +1102,7 @@ vetax-style) ===== */
       var co=byId('f_co').value.trim(), nm=byId('f_nm').value.trim(), ti=byId('f_ti').value.trim(),
           em=byId('f_em').value.trim(), ph=byId('f_ph').value.trim();
       var svc=[];
-      if(byId('f_svc1').checked) svc.push('롤포워드');
-      if(byId('f_svc2').checked) svc.push('진단');
+      svc.push('롤포워드');
       window.__afItems = svc.join('+');
       if(!svc.length){ showErr('신청 항목을 하나 이상 선택해 주세요.'); return; }
       var bad=false;
@@ -1310,13 +1240,14 @@ vetax-style) ===== */
 
   // 1) CTA 클릭 — 어느 위치의 어떤 버튼인지 구분
   var CTA = [
-    ['.nav__cta a[href="#apply"]',        'nav',        'apply'],
+    ['.nav__cta a[href="/free/"]',        'nav',        'free'],
     ['.nav__cta a[href="#features"]',     'nav',        'tour'],
     ['.nav__tour',                        'nav_mobile', 'tour'],
-    ['.navmenu__cta a[href="#apply"]',    'menu',       'apply'],
+    ['.navmenu__cta a[href="/free/"]',    'menu',       'free'],
     ['.navmenu__cta a[href="#features"]', 'menu',       'tour'],
-    ['.hero__cta a',                      'hero',       'tour'],
-    ['.ctab .btn',                        'banner',     'apply'],
+    ['.hero__cta a[href="/free/"]',       'hero',       'free'],
+    ['.hero__cta a[href="#features"]',    'hero',       'tour'],
+    ['.ctab .btn',                        'banner',     'free'],
     ['.ctab__more',                       'banner',     'free'],
     ['.nav__links a[href="/free/"]',      'nav',        'free'],
     ['.navmenu a[href="/free/"]',         'menu',       'free']
@@ -1328,7 +1259,7 @@ vetax-style) ===== */
   });
 
   // 2) 섹션 도달 — 어디까지 읽고 이탈했는지 (각 1회만)
-  var SECT = {problem:'문제', impact:'before_after', features:'기능', modules:'제품구성', reviews:'후기', faq:'faq', apply:'신청폼'};
+  var SECT = {problem:'문제', features:'기능', modules:'제품구성', faq:'faq'};
   if('IntersectionObserver' in window){
     var seen = {};
     var io = new IntersectionObserver(function(es){
