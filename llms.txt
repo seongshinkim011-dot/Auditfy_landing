@@ -1,4 +1,4 @@
-# Auditfy
+# Auditfy (오딧파이)
 
 > 외부감사 대상 법인의 회계팀이 감사 대응을 체계적으로 준비하도록 돕는 Audit Readiness Platform.
 > 시산표·분개장 등 기초 자료를 올리면 Lead Schedule, 현금흐름표, 재무제표 및 주석 초안이 자동으로
